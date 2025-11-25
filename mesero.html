@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Mesero</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+<div class="mesero-container">
+  <h2>Reservas del Día</h2>
+
+  <div class="filtro-fecha">
+    <label for="fechaFiltro">Filtrar por fecha:</label>
+    <input type="date" id="fechaFiltro">
+    <button onclick="filtrarPorFecha()">Aplicar filtro</button>
+    <button onclick="resetearFiltro()">Ver todas</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Hora</th>
+        <th>Personas</th>
+        <th>Mesa</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="reservasMesero">
+      <!-- Las reservas se mostrarán aquí -->
+    </tbody>
+  </table>
+</div>
+
+
+
+  <script src="JS/mesero.js"></script>
+</body>
+</html>

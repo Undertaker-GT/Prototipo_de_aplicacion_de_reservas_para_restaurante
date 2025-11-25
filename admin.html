@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Administrador</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+
+  <div class="admin-container">
+    <h2>Reservas</h2>
+    <div id="estadoMesas" class="estado-mesas"></div>
+    <div class="filtros">
+      <input type="date" id="filtroFecha">
+      <input type="text" id="filtroCliente" placeholder="Cliente">
+      <input type="number" id="filtroPersonas" placeholder="Personas">
+      <button onclick="filtrar()">Filtrar</button>
+      <button onclick="mostrarFormulario()">Añadir Reserva</button>
+    </div>
+
+    <div class="alerta" id="alerta"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Cliente</th>
+          <th>Personas</th>
+            <th>Mesa</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="listaReservas">
+        <!-- Las reservas aparecerán aquí -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tabs">
+  <button onclick="mostrarVista('reservas')">Reservas</button>
+  <button onclick="mostrarVista('mesas')">Estado de Mesas</button>
+</div>
+
+<div id="vistaReservas" class="vista">
+  <!-- Aquí va TODO tu contenido de reservas actual -->
+</div>
+
+<div id="vistaMesas" class="vista" style="display: none;">
+  <h2>Estado de Mesas por Área</h2>
+  <div class="area">
+    <h3>Primer Piso</h3>
+    <div class="estado-mesas" id="mesasPiso1"></div>
+  </div>
+  <div class="area">
+    <h3>Segundo Piso</h3>
+    <div class="estado-mesas" id="mesasPiso2"></div>
+  </div>
+  <div class="area">
+    <h3>Exterior</h3>
+    <div class="estado-mesas" id="mesasExterior"></div>
+  </div>
+</div>
+
+
+  <!-- Formulario de reserva manual -->
+  <div class="modal" id="formReserva">
+    <div class="modal-content">
+      <h3>Nueva Reserva</h3>
+      <input type="date" id="fecha">
+      <input type="time" id="hora">
+      <input type="text" id="cliente" placeholder="Nombre Cliente">
+      <input type="number" id="personas" min="1" placeholder="Numero de personas">
+      <input type="number" id="mesa" min="1" placeholder="Número de mesa">
+      <button onclick="agregarReserva()">Guardar</button>
+      <button onclick="cerrarFormulario()">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="JS/admin.js"></script>
+</body>
+</html>

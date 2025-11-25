@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Selecciona tu Mesa</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="contenedor-header">
+      <div class="header-logo">
+        <img src="img/logo-luigis.png" alt="Luigi's Ristorante" class="logo-img">
+        <!-- <h1>Luigi´s</h1>-->
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reserva.html">Reservar</a></li>
+          <li><a href="menu.html">Menú del restaurante</a></li>
+          <li><a href="mi_reservas.html">Mis reservas</a></li>
+          <li><a href="contacto.html">Contáctanos</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <a href="login.html" class="boton-acceso">Ingresar</a>
+        <a href="registro.html" class="boton-acceso">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="leyenda">
+      <span class="disponible2">🟩 Disponible</span>
+      <span class="ocupada2">🟥 Ocupada</span>
+      <span class="seleccionada2">🟦 Seleccionada</span>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 1rem;">
+      <button onclick="mostrarSeccion('primer-nivel')">Sala Principal</button>
+      <button onclick="mostrarSeccion('segundo-nivel')">Terraza</button>
+      <button onclick="mostrarSeccion('exterior')">Área Exterior</button>
+    </div>
+
+    <div id="mapa-mesas">
+      <!-- Primer Nivel - Sala Principal -->
+      <div id="primer-nivel" class="seccion-mesas">
+        <div class="mesa disponible" data-mesa="P1">2 👤</div>
+        <div class="mesa disponible" data-mesa="P2">3 👤</div>
+        <div class="mesa ocupada" data-mesa="P3">5 👤</div>
+      </div>
+      
+      <!-- Segundo Nivel - Terraza -->
+      <div id="segundo-nivel" class="seccion-mesas oculto">
+        <div class="mesa disponible" data-mesa="S1">10 👤</div>
+        <div class="mesa disponible" data-mesa="S2">5 👤</div>
+      </div>
+      
+      <!-- Área Exterior -->
+      <div id="exterior" class="seccion-mesas oculto">
+        <div class="mesa disponible" data-mesa="E1">8 👤</div>
+        <div class="mesa ocupada" data-mesa="E2">5 👤</div>
+      </div>
+  </div>
+
+  <!-- Botón para activar el modal -->
+<button id="btn-reservar" class="oculto">Realizar Reserva</button>
+
+
+<div id="modal-reserva" class="modal">
+  <div class="modal-contenido">
+    <span id="cerrar-modal" class="cerrar">&times;</span>
+    <h2>Reservar Mesa <span id="mesa-seleccionada"></span></h2>
+    <form id="form-reserva">
+      <input type="hidden" name="mesa" id="input-mesa">
+    <label>Fecha:
+      <input type="date" name="fecha" id="fecha" required>
+    </label>
+    <label>Hora:
+      <input type="time" name="hora" id="hora" required>
+    </label>
+      <label>Número de personas:
+        <input type="number" name="personas" min="1" max="20" required>
+      </label>
+      <label>Nombre completo:
+        <input type="text" name="nombre" required>
+      </label>
+      <label>Teléfono:
+        <input type="tel" name="telefono" required>
+      </label>
+      <label>Correo electrónico:
+        <input type="email" name="correo" required>
+      </label>
+      <button type="submit">Reservar ahora</button>
+    </form>
+    <div id="mensaje-reserva"></div>
+  </div>
+</div>
+
+
+  <script src="JS/script.js"></script>
+</body>
+</html>

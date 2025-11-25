@@ -1,0 +1,858 @@
+/* --- VARIABLES Y ESTILOS BASE --- */
+:root {
+  --color-primario: #8B0000; /* Rojo vino italiano */
+  --color-seleccionado: #0aa1e8; /* Rojo vino italiano */
+  --color-secundario: #D4AF37; /* Dorado elegante */
+  --color-terciario: #F5F5DC; /* Beige claro */
+  --color-texto: #333333;
+  --color-texto-claro: #FFFFFF;
+  --color-fondo: #FFF8F0;
+  --color-borde: #E0E0E0;
+  --color-exito: #2E8B57; /* Verde italiano */
+  --color-error: #CD5C5C;
+  --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transicion-rapida: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lora', 'Times New Roman', serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 18px; /* Aumentado de ~16px a 18px (base) */
+  line-height: 1.7; /* Aumentado para mejor legibilidad */
+}
+
+/* --- HEADER --- */
+header {
+  background-color: var(--color-primario);
+  color: var(--color-texto-claro);
+  padding: 1.5rem 0;
+  box-shadow: var(--sombra-suave);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.contenedor-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--color-texto-claro);
+  letter-spacing: 1px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  color: var(--color-texto-claro);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: var(--transicion-rapida);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+nav a:hover {
+  color: var(--color-secundario);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-secundario);
+  transition: var(--transicion-rapida);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.boton-acceso {
+  text-decoration: none;
+  padding: 0.5rem 1.5rem;
+  background-color: transparent;
+  color: var(--color-texto-claro);
+  border: 2px solid var(--color-texto-claro);
+  border-radius: 4px;
+  font-weight: bold;
+  transition: var(--transicion-rapida);
+}
+
+.boton-acceso:hover {
+  background-color: var(--color-texto-claro);
+  color: var(--color-primario);
+}
+
+/* --- MAIN CONTENT --- */
+main {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- SECCIONES COMUNES --- */
+.seccion {
+  padding: 3rem 0;
+}
+
+#bienvenida {
+  text-align: center;
+  padding: 4rem 0;
+  background: linear-gradient(rgba(255, 248, 240, 0.9), rgba(255, 248, 240, 0.9)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center;
+  background-size: cover;
+}
+
+#bienvenida h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-primario);
+  border-bottom: none;
+}
+
+#bienvenida p {
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* --- FORMULARIOS --- */
+.form-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-texto-claro);
+  border-radius: 8px;
+  box-shadow: var(--sombra-suave);
+}
+
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--color-primario);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-family: inherit;
+  transition: var(--transicion-rapida);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-primario);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+button {
+  padding: 0.8rem 1.5rem;
+  background-color: var(--color-primario);
+  color: var(--color-texto-claro);
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transicion-rapida);
+  font-family: inherit;
+}
+
+button:hover {
+  background-color: #6B0000;
+  transform: translateY(-2px);
+}
+
+/* --- MENÚ --- */
+.menu-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.menu-container h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  color: var(--color-primario);
+  border-bottom: none;
+}
+
+.menu-section {
+  margin-bottom: 3rem;
+  background-color: var(--color-texto-claro);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: var(--sombra-suave);
+}
+
+.menu-section h3 {
+  font-size: 1.5rem;
+  color: var(--color-primario);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-secundario);
+}
+
+.menu-item {
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--color-secundario);
+}
+
+.menu-item h4 {
+  font-size: 1.2rem;
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+
+.menu-item p {
+  color: #666;
+  font-style: italic;
+}
+
+/* --- RESERVAS --- */
+.reserva-card {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-texto-claro);
+  border-radius: 8px;
+  box-shadow: var(--sombra-suave);
+}
+
+.reserva-card h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--color-primario);
+}
+
+.reserva-info p {
+  margin-bottom: 1rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.cancelar {
+  background-color: var(--color-error);
+}
+
+.reagendar {
+  background-color: var(--color-primario);
+}
+
+/* --- MESAS --- */
+.leyenda {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.leyenda span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seccion-mesas {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+#mapa-mesas {
+  text-align: center;
+}
+
+.mesa-botones {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#btn-reservar {
+  display: block;
+  margin: 2rem auto;
+}
+
+/* --- PANELES ADMIN --- */
+.admin-container, .gerente-container, .mesero-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-texto-claro);
+  border-radius: 8px;
+  box-shadow: var(--sombra-suave);
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tabs button {
+  background-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+.tabs button:hover {
+  background-color: var(--color-primario);
+  color: var(--color-texto-claro);
+}
+
+.vista {
+  display: none;
+}
+
+.vista.active {
+  display: block;
+}
+
+/* --- TABLAS --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  box-shadow: var(--sombra-suave);
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+  background-color: var(--color-primario);
+  color: var(--color-texto-claro);
+  font-weight: 500;
+}
+
+tr:nth-child(even) {
+  background-color: rgba(245, 245, 220, 0.3);
+}
+
+tr:hover {
+  background-color: rgba(139, 0, 0, 0.05);
+}
+
+/* --- MODALES --- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal.activo, .modal.mostrar {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-contenido, .modal-content {
+  background-color: var(--color-texto-claro);
+  padding: 2rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+}
+
+.modal.activo .modal-contenido, 
+.modal.mostrar .modal-content {
+  transform: translateY(0);
+}
+
+.cerrar-modal, .close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  transition: var(--transicion-rapida);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.cerrar-modal:hover, .close:hover {
+  color: var(--color-error);
+}
+
+/* --- FOOTER --- */
+footer {
+  background-color: var(--color-primario);
+  color: var(--color-texto-claro);
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .contenedor-header {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .buttons, .mesa-botones {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-section, .reserva-card, .form-container {
+    padding: 1.5rem;
+  }
+
+  .admin-container, .gerente-container, .mesero-container {
+    padding: 1.5rem;
+  }
+}
+
+/* 1. MESAS REDONDAS */
+.mesa {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%; /* Hacemos las mesas redondas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--color-texto-claro);
+  cursor: pointer;
+  transition: var(--transicion-rapida);
+  box-shadow: var(--sombra-suave);
+  margin: 10px;
+}
+
+/* Para las mesas en SVG (reserva.html) */
+.mesa[data-mesa] {
+  rx: 50%; /* Hacemos redondas las mesas SVG */
+  ry: 50%;
+}
+
+/* 2. CORREGIR COLORES DE RESERVAS */
+.disponible {
+  background-color: var(--color-exito); /* Verde */
+  fill: var(--color-exito); /* Para SVG */
+}
+
+.ocupada {
+  background-color: var(--color-error); /* Rojo */
+  fill: var(--color-error); /* Para SVG */
+  cursor: not-allowed;
+}
+
+.seleccionada {
+  background-color: var(--color-seleccionado); /* Rojo vino */
+  fill: var(--color-seleccionado); /* Para SVG */
+  transform: scale(1.05);
+}
+
+/* 3. IMÁGENES EN EL MENÚ */
+.menu-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-left: 0;
+  border-left: none;
+}
+
+.menu-item-imagen {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: var(--sombra-suave);
+}
+
+/* 4. FORMULARIO DE CONTACTO */
+#contacto form {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-texto-claro);
+  border-radius: 8px;
+  box-shadow: var(--sombra-suave);
+}
+
+#contacto label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+#contacto input,
+#contacto textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+#contacto textarea {
+  min-height: 50px;
+  resize: vertical;
+}
+
+#contacto button[type="submit"] {
+  width: auto;
+  padding: 0.8rem 2rem;
+  margin-top: 0.5rem;
+}
+
+
+/* --- LOGO EN HEADER --- */
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-img {
+  height: 150px; /* Ajusta según necesites */
+  width: auto;
+  transition: var(--transicion-rapida);
+}
+
+/* Para pantallas pequeñas */
+@media (max-width: 768px) {
+  .header-logo {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  
+  .logo-img {
+    height: 50px;
+  }
+}
+
+
+
+/* Estilos para el mapa del restaurante */
+.mapa-restaurante {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background-color: #f9f5f0;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.area-restaurante {
+  margin-bottom: 2rem;
+}
+
+.area-restaurante h3 {
+  text-align: center;
+  color: #8B0000;
+  margin-bottom: 1.5rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.plano-mesas, .plano-mesas-terraza {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  min-height: 300px;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  background-image: linear-gradient(to right, #f5f5f5 1px, transparent 1px),
+                    linear-gradient(to bottom, #f5f5f5 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Estilos para las filas de mesas */
+.fila-mesas {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  position: relative;
+}
+
+.fila-ventana {
+  justify-content: flex-start;
+  padding-left: 20%;
+}
+
+.fila-central {
+  justify-content: center;
+}
+
+.fila-cocina {
+  justify-content: flex-end;
+  padding-right: 20%;
+}
+
+/* Representación visual de elementos del restaurante */
+.plano-mesas::before {
+  content: "Ventanas";
+  position: absolute;
+  top: 10px;
+  left: 10%;
+  font-style: italic;
+  color: #666;
+}
+
+.plano-mesas::after {
+  content: "Cocina";
+  position: absolute;
+  top: 10px;
+  right: 10%;
+  font-style: italic;
+  color: #666;
+}
+
+/* Estilo especial para terraza */
+.plano-mesas-terraza {
+  background-color: #e8f4f8;
+  background-image: radial-gradient(circle, #d1e7f0 1px, transparent 1px);
+  background-size: 30px 30px;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: center;
+  min-height: 200px;
+}
+
+.selector-areas {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.selector-areas button {
+  background-color: #f5f5dc;
+  color: #8B0000;
+  border: 1px solid #8B0000;
+}
+
+.selector-areas button:hover {
+  background-color: #8B0000;
+  color: white;
+}
+
+
+/* Estilos para el mapa de mesas */
+#mapa-mesas {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background-color: #f9f5f0;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  position: relative;
+  min-height: 400px;
+}
+
+.seccion-mesas {
+  display: none;
+  position: relative;
+  min-height: 300px;
+}
+
+.seccion-mesas:not(.oculto) {
+  display: block;
+}
+
+/* Estilo para el primer nivel (Sala Principal) */
+#primer-nivel {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  background-image: 
+    linear-gradient(to right, #f5f5f5 1px, transparent 1px),
+    linear-gradient(to bottom, #f5f5f5 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Estilo para el segundo nivel (Terraza) */
+#segundo-nivel {
+  background-color: #e8f4f8;
+  padding: 2rem;
+  border-radius: 8px;
+  background-image: 
+    radial-gradient(circle, #d1e7f0 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Estilo para el área exterior */
+#exterior {
+  background-color: #f0f8f0;
+  padding: 2rem;
+  border-radius: 8px;
+  background-image: 
+    linear-gradient(45deg, #e8f5e8 25%, transparent 25%),
+    linear-gradient(-45deg, #e8f5e8 25%, transparent 25%);
+  background-size: 20px 20px;
+}
+
+/* Disposición de mesas */
+#primer-nivel .mesa {
+  position: absolute;
+}
+
+#primer-nivel .mesa[data-mesa="P1"] {
+  top: 30%;
+  left: 20%;
+}
+
+#primer-nivel .mesa[data-mesa="P2"] {
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#primer-nivel .mesa[data-mesa="P3"] {
+  top: 30%;
+  right: 20%;
+}
+
+#segundo-nivel .mesa {
+  position: absolute;
+}
+
+#segundo-nivel .mesa[data-mesa="S1"] {
+  top: 40%;
+  left: 30%;
+}
+
+#segundo-nivel .mesa[data-mesa="S2"] {
+  top: 15%;
+  right: 30%;
+}
+
+#exterior .mesa {
+  position: absolute;
+}
+
+#exterior .mesa[data-mesa="E1"] {
+  top: 5%;
+  left: 30%;
+}
+
+#exterior .mesa[data-mesa="E2"] {
+  top: 40%;
+  right: 30%;
+}
+
+/* Elementos decorativos del restaurante */
+.restaurante-elemento {
+  position: absolute;
+  font-style: italic;
+  color: #666;
+}
+
+.barra {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 5px;
+  background-color: #d4af37;
+  border-radius: 5px;
+}
+
+.puerta {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  background-color: #583838;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+

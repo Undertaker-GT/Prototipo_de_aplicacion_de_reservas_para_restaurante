@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reserva Actual</title>
+  <link rel="stylesheet" href="CSS/misreservas.css">
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+  <header>
+    <div class="contenedor-header">
+      <div class="header-logo">
+        <img src="img/logo-luigis.png" alt="Luigi's Ristorante" class="logo-img">
+        <!-- <h1>Luigi´s</h1>-->
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reserva.html">Reservar</a></li>
+          <li><a href="menu.html">Menú del restaurante</a></li>
+          <li><a href="mi_reservas.html">Mis reservas</a></li>
+          <li><a href="contacto.html">Contáctanos</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <a href="login.html" class="boton-acceso">Ingresar</a>
+        <a href="registro.html" class="boton-acceso">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+  <div class="reserva-card">
+    <h2>Tu Reserva</h2>
+    <div class="reserva-info">
+      <p><strong>Nombre:</strong> Juan Pérez</p>
+      <p><strong>Fecha:</strong> 10 de mayo de 2025</p>
+      <p><strong>Hora:</strong> 19:00</p>
+      <p><strong>Personas:</strong> 2</p>
+    </div>
+    <div class="buttons">
+      <button class="cancelar" onclick="mostrarCancelar()">Cancelar</button>
+      <button class="reagendar" onclick="mostrarReagendar()">Reagendar</button>
+    </div>
+  </div>
+
+  <!-- Modal Cancelar -->
+  <div class="modal" id="modalCancelar">
+    <div class="modal-content">
+      <h3>¿Estás seguro de cancelar tu reserva?</h3>
+      <label for="motivoCancelacion">Motivo de cancelación (opcional):</label>
+      <textarea id="motivoCancelacion" rows="3" placeholder="Escribe tu motivo..."></textarea>
+      <button class="confirm" onclick="confirmarCancelar()">Sí, cancelar</button>
+      <button class="close" onclick="cerrarModales()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Modal Reagendar -->
+  <div class="modal" id="modalReagendar">
+    <div class="modal-content">
+      <h3>Reagendar reserva</h3>
+      <label>Nueva fecha:</label>
+      <input type="date" id="nuevaFecha">
+      <label>Nueva hora:</label>
+      <input type="time" id="nuevaHora">
+      <button class="confirm" onclick="confirmarReagendar()">Confirmar</button>
+      <button class="close" onclick="cerrarModales()">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="JS/misreservas.js"></script>
+</body>
+</html>
